@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Belajar Harian</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%); min-height: 100vh; padding: 20px 16px 60px; }
+.container { max-width: 680px; margin: 0 auto; }
+
+/* HEADER */
+.header { text-align: center; margin-bottom: 24px; }
+.header h1 { font-size: 24px; font-weight: 900; color: #3b5bdb; margin-bottom: 4px; }
+.header p { font-size: 13px; color: #aaa; }
+
+/* SECTION LABEL */
+.section-label {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.section-label .badge {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #3b5bdb; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; flex-shrink: 0;
+}
+.section-label .badge.pink { background: #e07070; }
+.section-label .badge.green { background: #2e7d32; }
+.section-label .badge.gold { background: #b8860b; }
+.section-label .info .cat { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #aaa; }
+.section-label .info .title { font-size: 16px; font-weight: 900; color: #333; }
+.section-label .info .sub { font-size: 12px; color: #999; font-style: italic; }
+
+/* CARD */
+.card { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 4px 20px rgba(59,91,219,0.08); margin-bottom: 16px; }
+.card-title { font-size: 16px; font-weight: 800; color: #333; margin-bottom: 6px; }
+.card-sub { font-size: 13px; color: #aaa; margin-bottom: 18px; }
+
+/* FORM FIELDS */
+label.field-label {
+  font-size: 11px; font-weight: 800; color: #3b5bdb;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  display: block; margin-bottom: 6px; margin-top: 18px;
+}
+label.field-label:first-of-type { margin-top: 0; }
+label.field-label.pink { color: #c0392b; }
+label.field-label.green { color: #2e7d32; }
+label.field-label.gold { color: #b8860b; }
+
+input[type="text"], textarea, select {
+  width: 100%; padding: 10px 14px; border: 2px solid #e8eaf6;
+  border-radius: 12px; font-size: 14px; font-family: 'Nunito', sans-serif;
+  outline: none; transition: border 0.2s; color: #333; resize: vertical;
+  background: #fafbff;
+}
+input[type="text"]:focus, textarea:focus, select:focus { border-color: #3b5bdb; background: #fff; }
+textarea { min-height: 80px; }
+textarea.pink-field { border-color: #f5c6c6; background: #fff8f8; }
+textarea.pink-field:focus { border-color: #e07070; }
+textarea.gold-field { border-color: #f0e0a0; background: #fffdf0; }
+textarea.gold-field:focus { border-color: #c8a800; }
+
+/* SMART GOALS TABLE */
+.smart-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.smart-table th {
+  background: #3b5bdb; color: #fff; padding: 10px 12px;
+  text-align: left; font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+}
+.smart-table th:first-child { border-radius: 8px 0 0 0; }
+.smart-table th:last-child { border-radius: 0 8px 0 0; }
+.smart-table td { padding: 6px 4px; border-bottom: 1px solid #f0f2ff; vertical-align: top; }
+.smart-table td:first-child { padding-left: 0; }
+.smart-table .tag-cell {
+  width: 100px; padding: 8px 10px;
+  font-size: 11px; font-weight: 800; color: #3b5bdb;
+  background: #f0f4ff; border-radius: 8px; text-align: center;
+  vertical-align: middle;
+}
+.smart-table input {
+  width: 100%; padding: 8px 10px; border: 1.5px solid #e0e7ff;
+  border-radius: 8px; font-size: 13px; font-family: 'Nunito', sans-serif;
+  outline: none; color: #333; background: #fafbff;
+}
+.smart-table input:focus { border-color: #3b5bdb; background: #fff; }
+
+/* STRATEGI CHIPS */
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; margin-top: 8px; }
+.chip { padding: 8px 14px; border-radius: 100px; font-size: 12px; font-weight: 700; cursor: pointer; border: 2.5px solid #e8eaf6; color: #666; background: #f8f9ff; transition: all 0.15s; }
+.chip:hover { border-color: #3b5bdb; color: #3b5bdb; }
+.chip.selected { background: #3b5bdb; border-color: #3b5bdb; color: #fff; }
+
+/* TEMPLATE BOX */
+.template-box { background: #f8f9ff; border-radius: 14px; padding: 16px; margin-top: 10px; border: 2px solid #e8eaf6; }
+.template-title { font-size: 12px; font-weight: 800; color: #3b5bdb; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.template-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.template-table th { background: #e8eaf6; padding: 8px 10px; text-align: left; font-size: 11px; font-weight: 800; color: #666; }
+.template-table td { padding: 4px; border-bottom: 1px solid #eee; }
+.template-table input { border: 1.5px solid #e0e7ff; border-radius: 8px; padding: 6px 8px; font-size: 12px; width: 100%; font-family: 'Nunito', sans-serif; outline: none; }
+.template-table input:focus { border-color: #3b5bdb; }
+.add-row-btn { margin-top: 8px; padding: 6px 14px; background: #e8eaf6; color: #3b5bdb; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; font-family: 'Nunito', sans-serif; cursor: pointer; }
+.add-row-btn:hover { background: #d0d5f7; }
+
+/* MOOD */
+.mood-wrap { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; margin-top: 8px; }
+.mood-btn { font-size: 22px; cursor: pointer; padding: 6px 10px; border-radius: 10px; border: 2.5px solid transparent; transition: all 0.15s; background: #f8f9ff; }
+.mood-btn:hover { transform: scale(1.15); }
+.mood-btn.selected { border-color: #3b5bdb; background: #e8eaf6; transform: scale(1.1); }
+
+/* SKALA */
+.skala-wrap { display: flex; gap: 8px; margin-bottom: 4px; margin-top: 8px; }
+.skala-btn { flex: 1; padding: 10px; border-radius: 10px; border: 2.5px solid #e8eaf6; font-size: 16px; font-weight: 800; cursor: pointer; text-align: center; transition: all 0.15s; background: #f8f9ff; color: #bbb; }
+.skala-btn:hover { border-color: #3b5bdb; }
+.skala-btn.selected { background: #3b5bdb; border-color: #3b5bdb; color: #fff; }
+.skala-labels { display: flex; justify-content: space-between; font-size: 10px; color: #bbb; margin-top: 2px; }
+
+/* MUATABAH CARD */
+.card.pink-card { border-left: 5px solid #e07070; }
+.card.gold-card { border-left: 5px solid #c8a800; }
+
+/* KOMITMEN */
+.komitmen-box {
+  background: linear-gradient(135deg, #1a2a6c, #3b5bdb);
+  border-radius: 20px; padding: 24px;
+  margin-bottom: 16px; color: #fff;
+}
+.komitmen-box .kom-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+.komitmen-box .kom-sub { font-size: 12px; opacity: 0.7; margin-bottom: 16px; }
+.komitmen-box textarea {
+  background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.3);
+  color: #fff; border-radius: 12px;
+  font-size: 14px; font-family: 'Nunito', sans-serif;
+}
+.komitmen-box textarea::placeholder { color: rgba(255,255,255,0.5); }
+.komitmen-box textarea:focus { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.18); outline: none; }
+.komitmen-box label.field-label { color: rgba(255,255,255,0.7); }
+
+/* TTD BOX */
+.ttd-row { display: flex; gap: 12px; margin-top: 16px; align-items: flex-start; flex-wrap: wrap; }
+.ttd-box { flex: 1; min-width: 140px; background: rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; text-align: center; }
+.ttd-box .ttd-label { font-size: 11px; font-weight: 800; opacity: 0.7; margin-bottom: 10px; }
+.ttd-date-input {
+  background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3);
+  color: #fff; border-radius: 10px; padding: 8px 10px;
+  font-size: 13px; font-family: 'Nunito', sans-serif; font-weight: 700;
+  width: 100%; outline: none; text-align: center;
+}
+.ttd-date-input:focus { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.22); }
+
+/* STAMP */
+.stamp-area { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stamp-btn {
+  background: rgba(255,255,255,0.15); border: 2px dashed rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.8); border-radius: 10px; padding: 8px 16px;
+  font-size: 12px; font-weight: 800; font-family: 'Nunito', sans-serif;
+  cursor: pointer; transition: all 0.2s; width: 100%;
+}
+.stamp-btn:hover { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.7); }
+.stamp-preview {
+  display: none;
+  width: 110px; height: 110px;
+  border-radius: 50%; border: 4px solid #e74c3c;
+  position: relative; align-items: center; justify-content: center;
+  flex-direction: column; cursor: pointer;
+  animation: stampIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+  box-shadow: 0 0 0 2px #e74c3c, inset 0 0 0 3px rgba(231,76,60,0.2);
+  background: rgba(231,76,60,0.08);
+}
+.stamp-preview.active { display: flex; }
+@keyframes stampIn {
+  0% { transform: scale(2) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+.stamp-preview .stamp-nama {
+  font-size: 10px; font-weight: 900; color: #e74c3c;
+  text-align: center; text-transform: uppercase;
+  letter-spacing: 0.5px; line-height: 1.2;
+  padding: 0 8px; word-break: break-word;
+}
+.stamp-preview .stamp-date {
+  font-size: 9px; font-weight: 800; color: #e74c3c;
+  margin-top: 4px; opacity: 0.85;
+}
+.stamp-preview .stamp-ring {
+  position: absolute; width: 90px; height: 90px;
+  border-radius: 50%; border: 2px solid rgba(231,76,60,0.4);
+}
+.stamp-preview .stamp-icon { font-size: 16px; margin-bottom: 2px; }
+.stamp-remove { font-size: 10px; color: rgba(255,255,255,0.5); cursor: pointer; text-decoration: underline; }
+.stamp-remove:hover { color: rgba(255,255,255,0.9); }
+
+/* BUTTONS */
+.btn-primary { width: 100%; padding: 14px; background: linear-gradient(135deg, #3b5bdb, #748ffc); color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 800; font-family: 'Nunito', sans-serif; cursor: pointer; transition: opacity 0.2s; margin-top: 8px; }
+.btn-primary:hover { opacity: 0.9; }
+.btn-download { width: 100%; padding: 16px; background: linear-gradient(135deg, #1a2a6c, #3b5bdb); color: #fff; border: none; border-radius: 16px; font-size: 17px; font-weight: 900; font-family: 'Nunito', sans-serif; cursor: pointer; transition: all 0.2s; margin-top: 4px; letter-spacing: 0.3px; }
+.btn-download:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,91,219,0.3); }
+.btn-danger { width: 100%; padding: 10px; background: #fff0f0; color: #FF6B6B; border: 2px solid #FF6B6B; border-radius: 14px; font-size: 14px; font-weight: 800; font-family: 'Nunito', sans-serif; cursor: pointer; margin-top: 8px; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+.err { color: #e85d04; font-size: 12px; margin-top: 6px; background: #fff3ee; padding: 6px 10px; border-radius: 8px; display: none; }
+
+/* IDENTITY BAR */
+.identity-bar { background: #f0f4ff; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.identity-bar .name { font-size: 15px; font-weight: 800; color: #3b5bdb; }
+.identity-bar .univ { font-size: 12px; color: #888; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 2px dashed #e8eaf6; margin: 8px 0 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📓 Jurnal Belajar Harian</h1>
+    <p>Pelatihan Optimalisasi SRL Berbasis Muhasabah</p>
+  </div>
+
+  <!-- PAGE: IDENTITY -->
+  <div class="page active" id="pageIdentity">
+    <div class="card">
+      <div class="card-title">👋 Selamat Datang!</div>
+      <div class="card-sub">Isi identitasmu sekali di sini. Data akan tersimpan otomatis di perangkat ini.</div>
+      <label class="field-label">Nama Lengkap</label>
+      <input type="text" id="inputNama" placeholder="Tulis nama lengkapmu..." />
+      <label class="field-label">Asal Universitas</label>
+      <input type="text" id="inputUniv" placeholder="Tulis nama universitasmu..." />
+      <label class="field-label">Jurusan / Program Studi</label>
+      <input type="text" id="inputJurusan" placeholder="Tulis jurusanmu..." />
+      <p class="err" id="errIdentity"></p>
+      <button class="btn-primary" onclick="saveIdentity()">Mulai Jurnal →</button>
+    </div>
+  </div>
+
+  <!-- PAGE: MAIN -->
+  <div class="page" id="pageMain">
+    <div class="identity-bar">
+      <div>
+        <div class="name" id="displayNama"></div>
+        <div class="univ" id="displayUniv"></div>
+      </div>
+    </div>
+
+    <!-- 1. STRATEGI -->
+    <div class="card">
+      <div class="section-label">
+        <div class="badge">1</div>
+        <div class="info">
+          <div class="cat">Refleksi Strategi</div>
+          <div class="title">Strategi Belajar Hari Ini</div>
+          <div class="sub">Pilih strategi yang kamu coba terapkan hari ini</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <label class="field-label">Strategi yang Dicoba (boleh lebih dari 1)</label>
+      <div class="chips-wrap" id="chipsWrap">
+        <!-- chips rendered by JS -->
+      </div>
+      <div id="lainnyaBox" style="display:none;">
+        <input type="text" id="lainnyaText" placeholder="Tulis strategi lainnya..." />
+      </div>
+      <div id="templateArea"></div>
+    </div>
+
+    <!-- 2. SMART GOALS -->
+    <div class="card">
+      <div class="section-label">
+        <div class="badge">2</div>
+        <div class="info">
+          <div class="cat">Target Belajar</div>
+          <div class="title">SMART Goals Hari Ini</div>
+          <div class="sub">Susun tujuan belajarmu hari ini secara SMART</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <table class="smart-table">
+        <tr>
+          <th style="width:110px;">Aspek</th>
+          <th>Isimu</th>
+        </tr>
+        <tr>
+          <td><div class="tag-cell">🎯 Specific</div></td>
+          <td><input type="text" id="smart_s" placeholder="Apa yang ingin saya capai hari ini secara spesifik?" /></td>
+        </tr>
+        <tr>
+          <td><div class="tag-cell">📊 Measurable</div></td>
+          <td><input type="text" id="smart_m" placeholder="Bagaimana saya tahu saya sudah berhasil? (misal: selesai 3 soal)" /></td>
+        </tr>
+        <tr>
+          <td><div class="tag-cell">✅ Achievable</div></td>
+          <td><input type="text" id="smart_a" placeholder="Apakah target ini realistis untuk dicapai hari ini?" /></td>
+        </tr>
+        <tr>
+          <td><div class="tag-cell">🔗 Relevant</div></td>
+          <td><input type="text" id="smart_r" placeholder="Mengapa ini penting untuk tujuan belajarku?" /></td>
+        </tr>
+        <tr>
+          <td><div class="tag-cell">⏰ Time-bound</div></td>
+          <td><input type="text" id="smart_t" placeholder="Kapan target ini harus selesai? (misal: pukul 21.00)" /></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. HAMBATAN -->
+    <div class="card">
+      <div class="section-label">
+        <div class="badge">3</div>
+        <div class="info">
+          <div class="cat">Evaluasi</div>
+          <div class="title">Hambatan & Cara Mengatasi</div>
+          <div class="sub">Jujur pada diri sendiri tentang apa yang terjadi</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <label class="field-label">Hambatan yang Muncul Hari Ini</label>
+      <textarea id="inputHambatan" placeholder="Misal: Saya terdistraksi media sosial selama 1 jam saat akan mulai belajar statistika..."></textarea>
+
+      <label class="field-label">Cara Mengatasi Hambatan</label>
+      <textarea id="inputAtasi" placeholder="Misal: Saya meletakkan HP di laci dan meminta teman untuk mengingatkan saya setiap 30 menit..."></textarea>
+    </div>
+
+    <!-- 4. MOOD & SKALA -->
+    <div class="card">
+      <div class="section-label">
+        <div class="badge">4</div>
+        <div class="info">
+          <div class="cat">Perasaan</div>
+          <div class="title">Mood & Skala Keberhasilan</div>
+          <div class="sub">Bagaimana perasaan dan pencapaianmu hari ini?</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <label class="field-label">Mood / Perasaan Hari Ini</label>
+      <div class="mood-wrap" id="moodWrap">
+        <!-- rendered by JS -->
+      </div>
+      <input type="text" id="inputMoodNote" placeholder="Misal: Hari ini saya merasa lebih fokus dari biasanya meski awalnya malas..." />
+
+      <label class="field-label">Skala Keberhasilan Hari Ini</label>
+      <div class="skala-wrap" id="skalaWrap">
+        <!-- rendered by JS -->
+      </div>
+      <div class="skala-labels"><span>Tidak Berhasil</span><span>Sangat Berhasil</span></div>
+
+      <label class="field-label">Catatan Tambahan (Opsional)</label>
+      <textarea id="inputCatatan" placeholder="Ada hal lain yang ingin dicatat dari hari ini?"></textarea>
+    </div>
+
+    <!-- 5. MU'ATABAH & MU'AQABAH -->
+    <div class="card pink-card">
+      <div class="section-label">
+        <div class="badge pink">5</div>
+        <div class="info">
+          <div class="cat" style="color:#c0392b;">Teguran & Perbaikan</div>
+          <div class="title">Mu'atabah & Mu'aqabah</div>
+          <div class="sub">Bukan untuk menyalahkan diri, tapi untuk jujur dan bangkit lagi</div>
+        </div>
+      </div>
+      <hr class="divider">
+
+      <label class="field-label pink">Apa yang ingin saya tegur dari diri saya sendiri hari ini?</label>
+      <textarea class="pink-field" id="inputMuatabah1" placeholder="Hai diri, hari ini kamu kurang... / Kamu seharusnya..."></textarea>
+
+      <label class="field-label pink">Konsekuensi atau pengingat yang saya tetapkan untuk diri sendiri</label>
+      <textarea class="pink-field" id="inputMuatabah2" placeholder="Kalau saya berhasil, saya akan... / Kalau tidak, saya akan mengingatkan diri bahwa..."></textarea>
+
+      <label class="field-label pink">Satu langkah konkret yang akan saya perbaiki ke depannya</label>
+      <textarea class="pink-field" id="inputMuatabah3" placeholder="Mulai besok / minggu depan, saya akan..."></textarea>
+    </div>
+
+    <!-- 6. KOMITMEN -->
+    <div class="komitmen-box">
+      <div style="font-size:22px; margin-bottom:6px;">🤝</div>
+      <div class="kom-title">Komitmen Saya</div>
+      <div class="kom-sub">Tuliskan janji nyata kepada dirimu sendiri</div>
+
+      <label class="field-label" style="color:rgba(255,255,255,0.7);">Saya berkomitmen untuk...</label>
+      <textarea id="inputKomitmen" placeholder="Misal: Saya berkomitmen untuk membuka materi kuliah setiap hari pukul 19.00, meski hanya 30 menit, tanpa HP di meja belajar..." style="min-height:90px;"></textarea>
+
+      <div class="ttd-row">
+        <div class="ttd-box">
+          <div class="ttd-label">📅 Tanggal</div>
+          <input type="date" id="ttdTanggal" class="ttd-date-input" />
+        </div>
+        <div class="ttd-box">
+          <div class="ttd-label">🔴 Cap Digital</div>
+          <div class="stamp-area">
+            <div class="stamp-preview" id="stampPreview" onclick="removeStamp()" title="Klik untuk hapus cap">
+              <div class="stamp-ring"></div>
+              <div class="stamp-icon">✍️</div>
+              <div class="stamp-nama" id="stampNama">—</div>
+              <div class="stamp-date" id="stampDate">—</div>
+            </div>
+            <button class="stamp-btn" id="stampBtn" onclick="buatCap()">🔴 Buat Cap Digital</button>
+            <span class="stamp-remove" id="stampRemoveHint" style="display:none;" onclick="removeStamp()">Hapus cap</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERRORS & SAVE -->
+    <div class="card" style="text-align:center;">
+      <p class="err" id="errForm" style="display:none; text-align:left;"></p>
+      <button class="btn-download" onclick="downloadJurnal()">📥 Simpan Jurnal sebagai Gambar (PNG)</button>
+      <button class="btn-danger" style="margin-top:12px;" onclick="resetAll()">🗑 Reset Data</button>
+    </div>
+
+  </div><!-- end pageMain -->
+</div>
+
+<canvas id="exportCanvas" style="display:none;"></canvas>
+
+<script>
+const STRATEGI = [
+  { id: 'todo', label: '📝 To-Do List', template: 'todo' },
+  { id: 'timer', label: '⏱ Belajar dengan Timer', template: 'timer' },
+  { id: 'distraksi', label: '📵 Kurangi Distraksi', template: 'distraksi' },
+  { id: 'prioritas', label: '🎯 Susun Prioritas', template: 'prioritas' },
+  { id: 'pomodoro', label: '🍅 Pomodoro', template: 'pomodoro' },
+  { id: 'notif', label: '🔕 Matikan Notifikasi', template: 'notif' },
+  { id: 'tempat', label: '📍 Tempat Belajar Khusus', template: 'tempat' },
+  { id: 'journaling', label: '✍️ Journaling Sebelum Belajar', template: 'journaling' },
+  { id: 'bareng', label: '👥 Belajar Bersama Teman', template: 'bareng' },
+  { id: 'lainnya', label: '✨ Lainnya', template: 'lainnya' },
+];
+const MOODS = ['😩','😕','😐','🙂','😄'];
+
+let identity = {};
+let selectedStrategi = [];
+let selectedMood = null;
+let selectedSkala = null;
+let templateData = {};
+
+function load() {
+  identity = JSON.parse(localStorage.getItem('jbh1_identity') || '{}');
+  const saved = JSON.parse(localStorage.getItem('jbh1_data') || '{}');
+  if (saved.strategi) selectedStrategi = saved.strategi;
+  if (saved.mood !== undefined) selectedMood = saved.mood;
+  if (saved.skala !== undefined) selectedSkala = saved.skala;
+  if (saved.templateData) templateData = saved.templateData;
+  return saved;
+}
+
+function saveData() {
+  localStorage.setItem('jbh1_identity', JSON.stringify(identity));
+  const data = collectData();
+  localStorage.setItem('jbh1_data', JSON.stringify(data));
+}
+
+function collectData() {
+  return {
+    strategi: selectedStrategi,
+    lainnyaText: document.getElementById('lainnyaText') ? document.getElementById('lainnyaText').value : '',
+    templateData,
+    smart: {
+      s: document.getElementById('smart_s') ? document.getElementById('smart_s').value : '',
+      m: document.getElementById('smart_m') ? document.getElementById('smart_m').value : '',
+      a: document.getElementById('smart_a') ? document.getElementById('smart_a').value : '',
+      r: document.getElementById('smart_r') ? document.getElementById('smart_r').value : '',
+      t: document.getElementById('smart_t') ? document.getElementById('smart_t').value : '',
+    },
+    hambatan: document.getElementById('inputHambatan') ? document.getElementById('inputHambatan').value : '',
+    atasi: document.getElementById('inputAtasi') ? document.getElementById('inputAtasi').value : '',
+    mood: selectedMood,
+    moodNote: document.getElementById('inputMoodNote') ? document.getElementById('inputMoodNote').value : '',
+    skala: selectedSkala,
+    catatan: document.getElementById('inputCatatan') ? document.getElementById('inputCatatan').value : '',
+    muatabah1: document.getElementById('inputMuatabah1') ? document.getElementById('inputMuatabah1').value : '',
+    muatabah2: document.getElementById('inputMuatabah2') ? document.getElementById('inputMuatabah2').value : '',
+    muatabah3: document.getElementById('inputMuatabah3') ? document.getElementById('inputMuatabah3').value : '',
+    komitmen: document.getElementById('inputKomitmen') ? document.getElementById('inputKomitmen').value : '',
+    tanggal: (() => {
+      const v = document.getElementById('ttdTanggal') ? document.getElementById('ttdTanggal').value : '';
+      return v ? new Date(v).toLocaleDateString('id-ID', {day:'2-digit',month:'long',year:'numeric'}) : new Date().toLocaleDateString('id-ID');
+    })(),
+  };
+}
+
+const saved = load();
+
+if (identity.nama) showMain();
+else showPage('pageIdentity');
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function saveIdentity() {
+  const nama = document.getElementById('inputNama').value.trim();
+  const univ = document.getElementById('inputUniv').value.trim();
+  const jurusan = document.getElementById('inputJurusan').value.trim();
+  const err = document.getElementById('errIdentity');
+  if (!nama || !univ || !jurusan) { err.textContent = '⚠️ Semua kolom harus diisi!'; err.style.display = 'block'; return; }
+  identity = { nama, univ, jurusan };
+  saveData();
+  showMain();
+}
+
+function showMain() {
+  document.getElementById('displayNama').textContent = identity.nama || '';
+  document.getElementById('displayUniv').textContent = (identity.univ || '') + ' • ' + (identity.jurusan || '');
+  showPage('pageMain');
+
+  // render chips
+  const chips = document.getElementById('chipsWrap');
+  chips.innerHTML = STRATEGI.map(s =>
+    `<div class="chip ${selectedStrategi.includes(s.id)?'selected':''}" onclick="toggleStrategi('${s.id}')">${s.label}</div>`
+  ).join('');
+
+  // render mood
+  const moodWrap = document.getElementById('moodWrap');
+  moodWrap.innerHTML = MOODS.map((m,i) =>
+    `<div class="mood-btn ${selectedMood===i?'selected':''}" onclick="selectMood(${i})">${m}</div>`
+  ).join('');
+
+  // render skala
+  const skalaWrap = document.getElementById('skalaWrap');
+  skalaWrap.innerHTML = [1,2,3,4,5].map(n =>
+    `<div class="skala-btn ${selectedSkala===n?'selected':''}" onclick="selectSkala(${n})">${n}</div>`
+  ).join('');
+
+  // restore saved values
+  if (saved.smart) {
+    ['s','m','a','r','t'].forEach(k => {
+      const el = document.getElementById('smart_'+k);
+      if (el && saved.smart[k]) el.value = saved.smart[k];
+    });
+  }
+  ['hambatan','atasi','moodNote','catatan','muatabah1','muatabah2','muatabah3','komitmen'].forEach(id => {
+    const el = document.getElementById('input' + id.charAt(0).toUpperCase() + id.slice(1));
+    if (el && saved[id]) el.value = saved[id];
+  });
+  if (saved.lainnyaText) {
+    const el = document.getElementById('lainnyaText');
+    if (el) el.value = saved.lainnyaText;
+  }
+
+  // date input — default hari ini
+  const dateInput = document.getElementById('ttdTanggal');
+  const today = new Date();
+  dateInput.value = today.toISOString().split('T')[0];
+
+  // restore stamp if saved
+  const savedStamp = localStorage.getItem('jbh1_stamp');
+  if (savedStamp) {
+    const s = JSON.parse(savedStamp);
+    showStamp(s.nama, s.date);
+  }
+
+  renderTemplates();
+}
+
+function toggleStrategi(id) {
+  if (selectedStrategi.includes(id)) {
+    selectedStrategi = selectedStrategi.filter(s => s !== id);
+  } else {
+    selectedStrategi.push(id);
+  }
+  document.querySelectorAll('.chip').forEach((c, i) => {
+    c.classList.toggle('selected', selectedStrategi.includes(STRATEGI[i].id));
+  });
+  document.getElementById('lainnyaBox').style.display = selectedStrategi.includes('lainnya') ? 'block' : 'none';
+  renderTemplates();
+}
+
+function renderTemplates() {
+  const area = document.getElementById('templateArea');
+  if (!area) return;
+  let html = '';
+  selectedStrategi.forEach(sid => {
+    const s = STRATEGI.find(x => x.id === sid);
+    if (!s || s.id === 'lainnya') return;
+    const td = templateData[sid] || {};
+    html += `<div class="template-box">
+      <div class="template-title">📋 Template: ${s.label}</div>
+      ${getTemplateHTML(sid, td)}
+    </div>`;
+  });
+  area.innerHTML = html;
+}
+
+function getTemplateHTML(sid, td) {
+  const rows = td.rows || [{}];
+  if (sid === 'todo') {
+    return `<table class="template-table">
+      <tr><th>No</th><th>Kegiatan</th><th>Jam</th><th>Status</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td style="width:30px;text-align:center;color:#aaa;font-size:12px;">${i+1}</td>
+        <td><input type="text" placeholder="Misal: Baca bab 3 statistika..." value="${r.kegiatan||''}" onchange="updateTD('${sid}','rows',${i},'kegiatan',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="09:00" value="${r.jam||''}" onchange="updateTD('${sid}','rows',${i},'jam',this.value)" /></td>
+        <td style="width:60px;"><input type="text" placeholder="✔/✘" value="${r.status||''}" onchange="updateTD('${sid}','rows',${i},'status',this.value)" /></td>
+      </tr>`).join('')}
+    </table>
+    <button class="add-row-btn" onclick="addRow('${sid}')">+ Tambah Baris</button>`;
+  } else if (sid === 'timer' || sid === 'pomodoro') {
+    return `<table class="template-table">
+      <tr><th>Kegiatan</th><th>Mulai</th><th>Durasi</th><th>Selesai?</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td><input type="text" placeholder="Misal: Mengerjakan tugas essay..." value="${r.kegiatan||''}" onchange="updateTD('${sid}','rows',${i},'kegiatan',this.value)" /></td>
+        <td style="width:70px;"><input type="text" placeholder="19:00" value="${r.mulai||''}" onchange="updateTD('${sid}','rows',${i},'mulai',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="25 menit" value="${r.durasi||''}" onchange="updateTD('${sid}','rows',${i},'durasi',this.value)" /></td>
+        <td style="width:60px;"><input type="text" placeholder="✔/✘" value="${r.selesai||''}" onchange="updateTD('${sid}','rows',${i},'selesai',this.value)" /></td>
+      </tr>`).join('')}
+    </table>
+    <button class="add-row-btn" onclick="addRow('${sid}')">+ Tambah Sesi</button>`;
+  } else if (sid === 'prioritas') {
+    return `<table class="template-table">
+      <tr><th>Prioritas</th><th>Tugas</th><th>Deadline</th><th>Status</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td style="width:70px;"><input type="text" placeholder="Tinggi" value="${r.prioritas||''}" onchange="updateTD('${sid}','rows',${i},'prioritas',this.value)" /></td>
+        <td><input type="text" placeholder="Nama tugas..." value="${r.tugas||''}" onchange="updateTD('${sid}','rows',${i},'tugas',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="Besok" value="${r.deadline||''}" onchange="updateTD('${sid}','rows',${i},'deadline',this.value)" /></td>
+        <td style="width:60px;"><input type="text" placeholder="✔/✘" value="${r.status||''}" onchange="updateTD('${sid}','rows',${i},'status',this.value)" /></td>
+      </tr>`).join('')}
+    </table>
+    <button class="add-row-btn" onclick="addRow('${sid}')">+ Tambah Tugas</button>`;
+  } else if (sid === 'distraksi' || sid === 'notif') {
+    const label = sid === 'notif' ? 'Notifikasi yang Dimatikan' : 'Distraksi yang Dihindari';
+    return `<table class="template-table">
+      <tr><th>${label}</th><th>Durasi Bebas Distraksi</th><th>Berhasil?</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td><input type="text" placeholder="Misal: Instagram, TikTok, YouTube..." value="${r.distraksi||''}" onchange="updateTD('${sid}','rows',${i},'distraksi',this.value)" /></td>
+        <td style="width:100px;"><input type="text" placeholder="1 jam" value="${r.durasi||''}" onchange="updateTD('${sid}','rows',${i},'durasi',this.value)" /></td>
+        <td style="width:70px;"><input type="text" placeholder="✔/✘" value="${r.berhasil||''}" onchange="updateTD('${sid}','rows',${i},'berhasil',this.value)" /></td>
+      </tr>`).join('')}
+    </table>
+    <button class="add-row-btn" onclick="addRow('${sid}')">+ Tambah Baris</button>`;
+  } else if (sid === 'tempat') {
+    return `<table class="template-table">
+      <tr><th>Tempat Belajar</th><th>Jam</th><th>Durasi</th><th>Kondusif?</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td><input type="text" placeholder="Misal: Perpustakaan, kafe..." value="${r.tempat||''}" onchange="updateTD('${sid}','rows',${i},'tempat',this.value)" /></td>
+        <td style="width:70px;"><input type="text" placeholder="09:00" value="${r.jam||''}" onchange="updateTD('${sid}','rows',${i},'jam',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="2 jam" value="${r.durasi||''}" onchange="updateTD('${sid}','rows',${i},'durasi',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="✔/✘" value="${r.kondusif||''}" onchange="updateTD('${sid}','rows',${i},'kondusif',this.value)" /></td>
+      </tr>`).join('')}
+    </table>
+    <button class="add-row-btn" onclick="addRow('${sid}')">+ Tambah Lokasi</button>`;
+  } else if (sid === 'journaling') {
+    return `<table class="template-table">
+      <tr><th>Pertanyaan Refleksi</th><th>Jawabanku</th></tr>
+      <tr><td style="font-size:12px;color:#666;">Apa yang ingin saya capai hari ini?</td><td><input type="text" placeholder="Tujuan spesifik saya hari ini adalah..." value="${(td.q1)||''}" onchange="updateTDField('${sid}','q1',this.value)" /></td></tr>
+      <tr><td style="font-size:12px;color:#666;">Apa yang menghambat saya kemarin?</td><td><input type="text" placeholder="Kemarin saya terhambat oleh..." value="${(td.q2)||''}" onchange="updateTDField('${sid}','q2',this.value)" /></td></tr>
+      <tr><td style="font-size:12px;color:#666;">Satu hal yang akan saya lakukan berbeda?</td><td><input type="text" placeholder="Hari ini saya akan mencoba..." value="${(td.q3)||''}" onchange="updateTDField('${sid}','q3',this.value)" /></td></tr>
+    </table>`;
+  } else if (sid === 'bareng') {
+    return `<table class="template-table">
+      <tr><th>Teman Belajar</th><th>Mata Kuliah/Topik</th><th>Durasi</th><th>Produktif?</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td><input type="text" placeholder="Nama teman..." value="${r.teman||''}" onchange="updateTD('${sid}','rows',${i},'teman',this.value)" /></td>
+        <td><input type="text" placeholder="Misal: Statistika..." value="${r.topik||''}" onchange="updateTD('${sid}','rows',${i},'topik',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="2 jam" value="${r.durasi||''}" onchange="updateTD('${sid}','rows',${i},'durasi',this.value)" /></td>
+        <td style="width:80px;"><input type="text" placeholder="✔/✘" value="${r.produktif||''}" onchange="updateTD('${sid}','rows',${i},'produktif',this.value)" /></td>
+      </tr>`).join('')}
+    </table>
+    <button class="add-row-btn" onclick="addRow('${sid}')">+ Tambah Sesi</button>`;
+  }
+  return '';
+}
+
+function updateTD(sid, field, rowIdx, key, val) {
+  if (!templateData[sid]) templateData[sid] = {};
+  if (!templateData[sid].rows) templateData[sid].rows = [{}];
+  if (!templateData[sid].rows[rowIdx]) templateData[sid].rows[rowIdx] = {};
+  templateData[sid].rows[rowIdx][key] = val;
+}
+function updateTDField(sid, key, val) {
+  if (!templateData[sid]) templateData[sid] = {};
+  templateData[sid][key] = val;
+}
+function addRow(sid) {
+  if (!templateData[sid]) templateData[sid] = {};
+  if (!templateData[sid].rows) templateData[sid].rows = [{}];
+  templateData[sid].rows.push({});
+  renderTemplates();
+}
+function selectMood(idx) {
+  selectedMood = idx;
+  document.querySelectorAll('.mood-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+}
+function selectSkala(n) {
+  selectedSkala = n;
+  document.querySelectorAll('.skala-btn').forEach((b, i) => b.classList.toggle('selected', i+1 === n));
+}
+function resetAll() {
+  if (confirm('Reset semua data? Ini tidak bisa dibatalkan!')) {
+    localStorage.removeItem('jbh1_data');
+    localStorage.removeItem('jbh1_identity');
+    location.reload();
+  }
+}
+
+// =====================
+// STAMP / CAP DIGITAL
+// =====================
+let stampActive = false;
+
+function buatCap() {
+  const nama = identity.nama || 'Nama';
+  const dateVal = document.getElementById('ttdTanggal').value;
+  const dateDisplay = dateVal
+    ? new Date(dateVal).toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric'})
+    : new Date().toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric'});
+  showStamp(nama, dateDisplay);
+  localStorage.setItem('jbh1_stamp', JSON.stringify({nama, date: dateDisplay}));
+}
+
+function showStamp(nama, dateDisplay) {
+  const preview = document.getElementById('stampPreview');
+  const btn = document.getElementById('stampBtn');
+  const hint = document.getElementById('stampRemoveHint');
+  document.getElementById('stampNama').textContent = nama;
+  document.getElementById('stampDate').textContent = dateDisplay;
+  preview.classList.add('active');
+  btn.style.display = 'none';
+  hint.style.display = 'inline';
+  stampActive = true;
+}
+
+function removeStamp() {
+  const preview = document.getElementById('stampPreview');
+  const btn = document.getElementById('stampBtn');
+  const hint = document.getElementById('stampRemoveHint');
+  preview.classList.remove('active');
+  btn.style.display = 'block';
+  hint.style.display = 'none';
+  stampActive = false;
+  localStorage.removeItem('jbh1_stamp');
+}
+
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  if (!text) return y;
+  const words = text.split(' ');
+  let line = '';
+  for (let i = 0; i < words.length; i++) {
+    const testLine = line + words[i] + ' ';
+    const metrics = ctx.measureText(testLine);
+    if (metrics.width > maxWidth && i > 0) {
+      ctx.fillText(line.trim(), x, y);
+      line = words[i] + ' ';
+      y += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line.trim(), x, y);
+  return y + lineHeight;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function downloadJurnal() {
+  const data = collectData();
+
+  // Validate minimal
+  const err = document.getElementById('errForm');
+  if (selectedStrategi.length === 0) {
+    err.textContent = '⚠️ Pilih minimal satu strategi sebelum menyimpan!';
+    err.style.display = 'block';
+    err.scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  err.style.display = 'none';
+  saveData();
+
+  const W = 820;
+  const PAD = 32;
+  const INNER = W - PAD*2;
+
+  // Estimate height dynamically
+  const H = 2800;
+  const canvas = document.getElementById('exportCanvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // BG
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0, '#f0f4ff');
+  grad.addColorStop(1, '#e8f0fe');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,W,H);
+
+  let y = 28;
+
+  // HEADER
+  ctx.fillStyle = '#3b5bdb';
+  ctx.font = 'bold 26px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('📓 Jurnal Belajar Harian', W/2, y+22); y+=34;
+  ctx.fillStyle = '#999';
+  ctx.font = '13px Arial';
+  ctx.fillText('Pelatihan Optimalisasi SRL Berbasis Muhasabah', W/2, y+4); y+=24;
+  ctx.fillStyle = '#bbb';
+  ctx.font = '12px Arial';
+  ctx.fillText(data.tanggal, W/2, y+4); y+=20;
+
+  // Identity bar
+  ctx.fillStyle = '#e8eaf6';
+  roundRect(ctx, PAD, y, INNER, 46, 12); ctx.fill();
+  ctx.fillStyle = '#3b5bdb';
+  ctx.font = 'bold 15px Arial';
+  ctx.textAlign = 'left';
+  ctx.fillText(identity.nama || '', PAD+16, y+18);
+  ctx.fillStyle = '#888';
+  ctx.font = '12px Arial';
+  ctx.fillText((identity.univ||'') + ' • ' + (identity.jurusan||''), PAD+16, y+36);
+  y += 62;
+
+  // Section helper
+  function sectionHeader(label, cat, color) {
+    ctx.fillStyle = color || '#3b5bdb';
+    ctx.font = 'bold 10px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText(cat.toUpperCase(), PAD+44, y+13);
+    ctx.font = 'bold 16px Arial';
+    ctx.fillStyle = '#222';
+    ctx.fillText(label, PAD+44, y+30);
+    // badge circle
+    ctx.fillStyle = color || '#3b5bdb';
+    ctx.beginPath(); ctx.arc(PAD+16, y+20, 13, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(sectionCount++), PAD+16, y+25);
+    ctx.textAlign = 'left';
+    y += 42;
+  }
+
+  function cardStart(color) {
+    cardY = y;
+    ctx.fillStyle = '#fff';
+    // will fill roundrect at cardEnd
+  }
+
+  function fieldLabel(label, color) {
+    ctx.fillStyle = color || '#3b5bdb';
+    ctx.font = 'bold 10px Arial';
+    ctx.fillText(label.toUpperCase(), PAD+16, y); y+=16;
+  }
+
+  function fieldValue(val, maxW) {
+    ctx.fillStyle = '#444';
+    ctx.font = '13px Arial';
+    y = wrapText(ctx, val || '-', PAD+16, y, maxW || INNER-32, 18) + 6;
+  }
+
+  let sectionCount = 1;
+
+  // ---- SECTION 1: STRATEGI ----
+  ctx.fillStyle = '#fff';
+  roundRect(ctx, PAD, y, INNER, 10, 10); // placeholder, draw card BG
+  const s1y = y; y += 16;
+  sectionHeader('Strategi Belajar Hari Ini', 'Refleksi Strategi', '#3b5bdb');
+
+  fieldLabel('Strategi yang Dipilih');
+  const strategiLabels = selectedStrategi.map(sid => {
+    const s = STRATEGI.find(x => x.id === sid);
+    return s ? (sid === 'lainnya' ? (data.lainnyaText||'Lainnya') : s.label.replace(/[\u{1F300}-\u{1FFFF}]/gu,'').trim()) : sid;
+  }).join(' • ');
+  ctx.fillStyle = '#444'; ctx.font = '13px Arial';
+  y = wrapText(ctx, strategiLabels || '-', PAD+16, y, INNER-32, 18) + 8;
+
+  const s1h = y - s1y + 12;
+  ctx.fillStyle = '#fff';
+  roundRect(ctx, PAD, s1y, INNER, s1h, 14); ctx.fill();
+  // redraw text on top
+  y = s1y; sectionCount--;
+  y += 16; sectionHeader('Strategi Belajar Hari Ini', 'Refleksi Strategi', '#3b5bdb');
+  fieldLabel('Strategi yang Dipilih');
+  ctx.fillStyle = '#444'; ctx.font = '13px Arial';
+  y = wrapText(ctx, strategiLabels || '-', PAD+16, y, INNER-32, 18) + 14;
+
+  // ---- SECTION 2: SMART GOALS ----
+  const s2y = y; y += 16;
+  const SMART_LABELS = {s:'🎯 Specific',m:'📊 Measurable',a:'✅ Achievable',r:'🔗 Relevant',t:'⏰ Time-bound'};
+  const smartH = 16 + 42 + (5 * 44) + 12;
+  ctx.fillStyle = '#fff';
+  roundRect(ctx, PAD, s2y, INNER, smartH, 14); ctx.fill();
+
+  y = s2y + 16;
+  sectionHeader('SMART Goals Hari Ini', 'Target Belajar', '#3b5bdb');
+
+  ['s','m','a','r','t'].forEach(k => {
+    const lab = SMART_LABELS[k].replace(/[\u{1F300}-\u{1FFFF}]/gu,'').trim();
+    ctx.fillStyle = '#e8eaf6';
+    roundRect(ctx, PAD+16, y, 120, 32, 8); ctx.fill();
+    ctx.fillStyle = '#3b5bdb';
+    ctx.font = 'bold 11px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(lab, PAD+76, y+20);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#444'; ctx.font = '12px Arial';
+    const val = data.smart ? (data.smart[k] || '-') : '-';
+    ctx.fillText(val.length > 75 ? val.slice(0,75)+'...' : val, PAD+148, y+20);
+    y += 40;
+  });
+  y += 12;
+
+  // ---- SECTION 3: HAMBATAN ----
+  const s3y = y; y += 16;
+  sectionHeader('Hambatan & Cara Mengatasi', 'Evaluasi', '#3b5bdb');
+  fieldLabel('Hambatan yang Muncul Hari Ini');
+  const h3lines = Math.ceil((data.hambatan||'').length / 80) + 1;
+  fieldValue(data.hambatan, INNER-32);
+  fieldLabel('Cara Mengatasi Hambatan');
+  fieldValue(data.atasi, INNER-32);
+  const s3h = y - s3y + 12;
+  ctx.fillStyle = '#fff';
+  roundRect(ctx, PAD, s3y, INNER, s3h, 14); ctx.fill();
+  y = s3y + 16; sectionCount--;
+  sectionHeader('Hambatan & Cara Mengatasi', 'Evaluasi', '#3b5bdb');
+  fieldLabel('Hambatan yang Muncul Hari Ini');
+  fieldValue(data.hambatan, INNER-32);
+  fieldLabel('Cara Mengatasi Hambatan');
+  fieldValue(data.atasi, INNER-32);
+  y += 10;
+
+  // ---- SECTION 4: MOOD & SKALA ----
+  const s4y = y; y += 16;
+  sectionHeader('Mood & Skala Keberhasilan', 'Perasaan', '#3b5bdb');
+
+  const moodLabel = selectedMood !== null ? MOODS[selectedMood] : '-';
+  fieldLabel('Mood / Perasaan');
+  ctx.font = '22px Arial'; ctx.fillStyle = '#444';
+  ctx.fillText(moodLabel, PAD+16, y); y+=6;
+  if (data.moodNote) { ctx.font = '13px Arial'; ctx.fillStyle = '#666'; y = wrapText(ctx, data.moodNote, PAD+16, y, INNER-32, 18) + 4; }
+  else y += 20;
+
+  fieldLabel('Skala Keberhasilan');
+  // draw bar
+  ctx.fillStyle = '#e8eaf6';
+  roundRect(ctx, PAD+16, y, 300, 16, 8); ctx.fill();
+  if (data.skala) {
+    ctx.fillStyle = '#3b5bdb';
+    roundRect(ctx, PAD+16, y, (data.skala/5)*300, 16, 8); ctx.fill();
+  }
+  ctx.fillStyle = '#3b5bdb'; ctx.font = 'bold 13px Arial';
+  ctx.fillText((data.skala||'-') + ' / 5', PAD+326, y+13);
+  y += 30;
+
+  if (data.catatan) {
+    fieldLabel('Catatan Tambahan');
+    fieldValue(data.catatan, INNER-32);
+  } else y += 8;
+
+  const s4h = y - s4y + 12;
+  ctx.fillStyle = '#fff';
+  roundRect(ctx, PAD, s4y, INNER, s4h, 14); ctx.fill();
+  // redraw
+  y = s4y + 16; sectionCount--;
+  sectionHeader('Mood & Skala Keberhasilan', 'Perasaan', '#3b5bdb');
+  fieldLabel('Mood / Perasaan');
+  ctx.font = '22px Arial'; ctx.fillStyle = '#444';
+  ctx.fillText(moodLabel, PAD+16, y); y+=6;
+  if (data.moodNote) { ctx.font = '13px Arial'; ctx.fillStyle = '#666'; y = wrapText(ctx, data.moodNote, PAD+16, y, INNER-32, 18) + 4; } else y += 20;
+  fieldLabel('Skala Keberhasilan');
+  ctx.fillStyle = '#e8eaf6'; roundRect(ctx, PAD+16, y, 300, 16, 8); ctx.fill();
+  if (data.skala) { ctx.fillStyle = '#3b5bdb'; roundRect(ctx, PAD+16, y, (data.skala/5)*300, 16, 8); ctx.fill(); }
+  ctx.fillStyle = '#3b5bdb'; ctx.font = 'bold 13px Arial';
+  ctx.fillText((data.skala||'-') + ' / 5', PAD+326, y+13);
+  y += 30;
+  if (data.catatan) { fieldLabel('Catatan Tambahan'); fieldValue(data.catatan, INNER-32); } else y += 8;
+  y += 10;
+
+  // ---- SECTION 5: MU'ATABAH ----
+  const s5y = y; y += 16;
+  sectionHeader("Mu'atabah & Mu'aqabah", 'Teguran & Perbaikan', '#c0392b');
+  fieldLabel('Apa yang ingin saya tegur dari diri saya sendiri?', '#c0392b');
+  fieldValue(data.muatabah1, INNER-32);
+  fieldLabel('Konsekuensi atau pengingat untuk diri sendiri', '#c0392b');
+  fieldValue(data.muatabah2, INNER-32);
+  fieldLabel('Satu langkah konkret yang akan saya perbaiki', '#c0392b');
+  fieldValue(data.muatabah3, INNER-32);
+  const s5h = y - s5y + 12;
+  ctx.fillStyle = '#fff8f8';
+  roundRect(ctx, PAD, s5y, INNER, s5h, 14); ctx.fill();
+  ctx.strokeStyle = '#e07070'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(PAD, s5y+14); ctx.lineTo(PAD, s5y+s5h-14); ctx.stroke();
+  // redraw
+  y = s5y + 16; sectionCount--;
+  sectionHeader("Mu'atabah & Mu'aqabah", 'Teguran & Perbaikan', '#c0392b');
+  fieldLabel('Apa yang ingin saya tegur dari diri saya sendiri?', '#c0392b');
+  fieldValue(data.muatabah1, INNER-32);
+  fieldLabel('Konsekuensi atau pengingat untuk diri sendiri', '#c0392b');
+  fieldValue(data.muatabah2, INNER-32);
+  fieldLabel('Satu langkah konkret yang akan saya perbaiki', '#c0392b');
+  fieldValue(data.muatabah3, INNER-32);
+  y += 10;
+
+  // ---- SECTION 6: KOMITMEN ----
+  const s6y = y; y += 16;
+  const s6h_est = 180;
+  const komGrad = ctx.createLinearGradient(PAD, s6y, PAD+INNER, s6y+s6h_est);
+  komGrad.addColorStop(0, '#1a2a6c');
+  komGrad.addColorStop(1, '#3b5bdb');
+  ctx.fillStyle = komGrad;
+  roundRect(ctx, PAD, s6y, INNER, s6h_est, 14); ctx.fill();
+
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 18px Arial'; ctx.textAlign = 'left';
+  ctx.fillText('🤝 Komitmen Saya', PAD+20, y+24); y += 40;
+  ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '11px Arial';
+  ctx.fillText('JANJI KEPADA DIRI SENDIRI', PAD+20, y); y += 18;
+  ctx.fillStyle = '#fff'; ctx.font = '13px Arial';
+  y = wrapText(ctx, data.komitmen || '-', PAD+20, y, INNER-40, 20) + 12;
+
+  // TTD area
+  const dateValRaw = document.getElementById('ttdTanggal') ? document.getElementById('ttdTanggal').value : '';
+  const dateForStamp = dateValRaw
+    ? new Date(dateValRaw).toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric'})
+    : data.tanggal;
+
+  // Date box
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  roundRect(ctx, PAD+20, y, (INNER-52)/2, 70, 10); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = 'bold 10px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('📅 TANGGAL', PAD+20+(INNER-52)/4, y+18);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Arial';
+  ctx.fillText(dateForStamp, PAD+20+(INNER-52)/4, y+44);
+
+  // Stamp / Cap box
+  const capX = PAD+20+(INNER-52)/2+12;
+  const capBoxW = (INNER-52)/2;
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  roundRect(ctx, capX, y, capBoxW, 70, 10); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = 'bold 10px Arial';
+  ctx.fillText('🔴 CAP DIGITAL', capX + capBoxW/2, y+18);
+
+  if (stampActive) {
+    // Draw stamp circle
+    const cx = capX + capBoxW/2;
+    const cy = y + 45;
+    const r = 22;
+    ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r-6, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = '#e74c3c'; ctx.font = 'bold 7px Arial'; ctx.textAlign = 'center';
+    // nama (truncate)
+    const stampNamaShort = (identity.nama||'').length > 14 ? (identity.nama||'').slice(0,14)+'.' : (identity.nama||'');
+    ctx.fillText(stampNamaShort.toUpperCase(), cx, cy-2);
+    ctx.font = '7px Arial';
+    ctx.fillText(dateForStamp, cx, cy+10);
+  } else {
+    ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '11px Arial';
+    ctx.fillText('(belum dicap)', capX + capBoxW/2, y+46);
+  }
+  y += 80;
+
+  // ---- FOOTER ----
+  ctx.fillStyle = '#bbb'; ctx.font = '11px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('Jurnal Belajar Harian • Pelatihan Optimalisasi SRL Berbasis Muhasabah', W/2, y+14);
+
+  // Trim canvas height
+  const finalH = y + 30;
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = W; finalCanvas.height = finalH;
+  finalCanvas.getContext('2d').drawImage(canvas, 0, 0);
+
+  const link = document.createElement('a');
+  link.download = 'jurnal-' + (identity.nama||'saya').replace(/ /g,'_') + '-' + data.tanggal.replace(/\//g,'-') + '.png';
+  link.href = finalCanvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
